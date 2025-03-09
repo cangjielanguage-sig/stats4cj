@@ -1,22 +1,12 @@
-.git/
-.vscode/
-.idea/
 .cache/
-
-# cangjie
-build/
+.vscode/
 target/
-output/
-module-resolve.json
-module-lock.json
 cjpm.lock
-.cjpm-history
+.idea/
 *.macrocall
+tmp*
+.devbrain/
+cov_output/
+reports/
 *.gcda
-*.gcno
-
-
-# 其他
-log
-report
-tmp
+.arts/
