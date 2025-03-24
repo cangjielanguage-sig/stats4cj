@@ -111,7 +111,7 @@ main() {
 示例代码如下：
 
 ```cangjie
-import xxx.*
+import stats4cj.*
 main() {
     let description = describe([1.0, 2.0, 3.0], true, [25.0, 50.0, 75.0])
     description.string(2) |> println
