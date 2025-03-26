@@ -1,0 +1,11 @@
+[
+    {
+        "Name": "stats",
+        "License": " MIT License ",
+        "License File": " MIT License ",
+        "Version Number": " 0.7.1 ",
+        "Owner": "montanaflynn"
+        "Upstream URL": "https://github.com/montanaflynn/stats",
+        "Description": " A well tested and comprehensive Golang statistics library package with no dependencies. "
+    }
+]
