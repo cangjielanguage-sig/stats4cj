@@ -55,15 +55,15 @@ stats4cj是一个仓颉实现的数学统计库，包括总体/样本均值、�
 
 ```shell
 [dependencies]
-    stats4cj = { git = "https://gitcode.com/Chemxy/stats4cj.git" }
+    stats4cj = { git = "https://gitcode.com/Cangjie-SIG/stats4cj.git" }
 ```
 ### 编译构建
 
 编译（win/linux）
 
 ```shell
-cpm update
-cpm build
+cjpm update
+cjpm build
 ```
 
 ### 功能示例
