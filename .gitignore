@@ -10,3 +10,5 @@ cov_output/
 reports/
 *.gcda
 .arts/
+*.gcno
+cangjie-repo.toml

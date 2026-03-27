@@ -2,13 +2,6 @@
 <h1>stats4cj</h1>
 </div>
 
-<p align="center">
-<img alt="" src="https://img.shields.io/badge/release-v1.0.0-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjc-v0.53.18-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjcov-100.0%25-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/state-孵化-brightgreen" style="display: inline-block;" />
-</p>
-
 ## 介绍
 
 stats4cj是一个仓颉实现的数学统计库，包括总体/样本均值、总体/样本方差、分位数、统计分布等多种数理统计函数。
@@ -138,7 +131,7 @@ nan OK  true
 
 在下述版本验证通过：
 
-    Cangjie Version: 0.53.18
+    Cangjie Version: 1.1.0
 
 ## 开源协议
 

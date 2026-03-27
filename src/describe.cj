@@ -2,7 +2,7 @@ package stats4cj
 
 import stats4cj.exception.*
 import std.collection.*
-import std.format.*
+import std.convert.*
 import std.math.*
 
 public class Description {
@@ -64,14 +64,14 @@ func describePercentileFunc(input: Array<Float64>, allowNaN: Bool, percentiles: 
     let descriptionPercentiles = ArrayList<DescriptionPercentile>()
     percentiles |>
         forEach {
-        p => try {
+        p: Float64 => try {
             let value = percentileFunc(input, p)
             if (allowNaN) {
-                descriptionPercentiles.append(DescriptionPercentile(p, value))
+                descriptionPercentiles.add(DescriptionPercentile(p, value))
             }
         } catch (e: Exception) {
             if (allowNaN) {
-                descriptionPercentiles.append(DescriptionPercentile(p, Float64.NaN))
+                descriptionPercentiles.add(DescriptionPercentile(p, Float64.NaN))
             }
         }
     }
