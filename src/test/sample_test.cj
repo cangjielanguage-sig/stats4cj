@@ -18,7 +18,7 @@ func testSampleWithoutReplacement() {
     let result = sample(arr, 5, false)
     let checks = HashSet<Float64>()
 
-    if (result |> any {p => !checks.put(p)}) {
+    if (result |> any {p => !checks.add(p)}) {
         @Fail("There are same numbers in sample")
     }
 }

@@ -22,7 +22,7 @@ public func linearRegression(s: Series): Series {
         throw EmptyInputException()
     }
 
-    let sum = Array<Float64>(5, item: 0.0)
+    let sum = Array<Float64>(5, repeat: 0.0)
     s |> forEach {
         p =>
         sum[0] += p.X
@@ -44,7 +44,7 @@ public func exponentialRegression(s: Series): Series {
         throw EmptyInputException()
     }
 
-    let sum = Array<Float64>(6, item: 0.0)
+    let sum = Array<Float64>(6, repeat: 0.0)
     s |> inspect {
         p => if (p.Y < 0.0) {
             throw YCoordException()
@@ -71,7 +71,7 @@ public func logarithmicRegression(s: Series): Series {
         throw EmptyInputException()
     }
 
-    let sum = Array<Float64>(4, item: 0.0)
+    let sum = Array<Float64>(4, repeat: 0.0)
     s |> forEach {
         p =>
         sum[0] += log(p.X)

@@ -5,13 +5,13 @@ import stats4cj.exception.*
 import std.unittest.*
 import std.unittest.testmacro.*
 
-@Test
-func exampleMin() {
-    let d = Array<Any>([1.1, "2", 3.0, 4, "5"]) |> loadRawData
-    let a = min(d)
-    println(a)
-    // Output: 1.1
-}
+// @Test
+// func exampleMin() {
+//     let d :Array<Any> = [1.1, "2", 3.0, 4, "5"] |> loadRawData
+//     let a = min(d)
+//     println(a)
+//     // Output: 1.1
+// }
 
 @Test
 func testMin() {

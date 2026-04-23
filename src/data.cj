@@ -1,8 +1,6 @@
 package stats4cj
 
-import std.collection.*
 import std.random.*
-import std.time.*
 
 let _ = makeFloatSlice(1)
 let _ = makeRandFloatSlice(1)

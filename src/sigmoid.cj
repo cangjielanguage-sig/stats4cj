@@ -1,7 +1,6 @@
 package stats4cj
 
 import stats4cj.exception.*
-import std.collection.*
 import std.math.*
 
 public func sigmoid(input: Array<Float64>): Array<Float64> {

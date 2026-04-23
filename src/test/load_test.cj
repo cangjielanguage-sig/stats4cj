@@ -134,7 +134,7 @@ func testOther() {
     let other1: String = "1 2 3.3 4.4"
     @Assert([1.0,2.0,3.3,4.4],loadRawData(other1))
 
-    let other2 = ByteArrayStream()
+    let other2 = ByteBuffer()
     other2.write("1\n\n2 3.3\n  4.4".toArray())
     @Assert([1.0,2.0,3.3,4.4],loadRawData(other2))
 

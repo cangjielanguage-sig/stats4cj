@@ -1,7 +1,6 @@
 package stats4cj
 
 import stats4cj.exception.*
-import std.collection.*
 import std.math.*
 
 public func medianAbsoluteDeviation(input: Array<Float64>): Float64 {
@@ -14,7 +13,8 @@ func medianAbsoluteDeviationPopulation(input: Array<Float64>): Float64 {
     }
 
     let m = input |> copyslice |> median
-    return input |> map {p => abs(p - m)} |> collectArray |> median
+    // return input |> map {p => abs(p - m)} |> collectArray |> median
+    return input.map{p: Float64 => abs(p - m)}.toArray() |> median
 }
 
 public func standardDeviation(input: Array<Float64>): Float64 {

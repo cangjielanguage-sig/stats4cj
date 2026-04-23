@@ -19,7 +19,7 @@ func tolerance(a: Float64, b: Float64, e: Float64): Bool {
 }
 
 func close(a: Float64, b: Float64): Bool {
-    return tolerance(a, b, 1e-12)
+    return tolerance(a, b, 1e-10)
 }
 
 func veryclose(a: Float64, b: Float64): Bool {

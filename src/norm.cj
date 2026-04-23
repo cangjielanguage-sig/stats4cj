@@ -1,6 +1,5 @@
 package stats4cj
 
-import stats4cj.exception.*
 import std.collection.*
 import std.math.*
 import std.random.*
@@ -17,11 +16,11 @@ public func normBoxMullerRvs(loc: Float64, scale: Float64, size: Int64): Array<F
         let u1 = rand.nextFloat64()
         let u2 = rand.nextFloat64()
 
-        let x1 = loc + (scale * (sqrt(-2.0 * log(u1)) * cos(2.0 * Float64.PI * u2)))
-        toReturn.append(x1)
+        let x1 = loc + (scale * (sqrt(-2.0 * log(u1)) * cos(2.0 * Float64.getPI() * u2)))
+        toReturn.add(x1)
         if ((i + 1) * 2 <= size) {
-            let x2 = loc + (scale * (sqrt(-2.0 * log(u1)) * sin(2.0 * Float64.PI * u2)))
-            toReturn.append(x2)
+            let x2 = loc + (scale * (sqrt(-2.0 * log(u1)) * sin(2.0 * Float64.getPI() * u2)))
+            toReturn.add(x2)
         }
     }
 
@@ -29,7 +28,7 @@ public func normBoxMullerRvs(loc: Float64, scale: Float64, size: Int64): Array<F
 }
 
 public func normPdf(x: Float64, loc: Float64, scale: Float64): Float64 {
-    return exp(-pow(x - loc, 2) / 2.0 * pow(scale, 2)) / (scale * sqrt(2.0 * Float64.PI))
+    return exp(-pow(x - loc, 2) / 2.0 * pow(scale, 2)) / (scale * sqrt(2.0 * Float64.getPI()))
 }
 
 public func normLogPdf(x: Float64, loc: Float64, scale: Float64): Float64 {
@@ -102,7 +101,7 @@ public func normPpf(p: Float64, loc: Float64, scale: Float64): Float64 {
     }
 
     let e = 0.5 * (1.0 - erf(-x / sqrt(2.0))) - p
-    let u = e * sqrt(2.0 * Float64.PI) * exp(x * x / 2.0)
+    let u = e * sqrt(2.0 * Float64.getPI()) * exp(x * x / 2.0)
     x = x - u / (1.0 + x * u / 2.0)
 
     return x * scale + loc
@@ -123,19 +122,19 @@ public func normMoment(n: Int64, loc: Float64, scale: Float64): Float64 {
 public func normStats(loc: Float64, scale: Float64, moments: String): Array<Float64> {
     let toReturn = ArrayList<Float64>()
     if (moments.contains("m")) {
-        toReturn.append(loc)
+        toReturn.add(loc)
     }
 
     if (moments.contains("v")) {
-        toReturn.append(pow(scale, 2.0))
+        toReturn.add(pow(scale, 2.0))
     }
 
     if (moments.contains("s")) {
-        toReturn.append(0.0)
+        toReturn.add(0.0)
     }
 
     if (moments.contains("k")) {
-        toReturn.append(0.0)
+        toReturn.add(0.0)
     }
 
     return toReturn.toArray()
@@ -143,12 +142,14 @@ public func normStats(loc: Float64, scale: Float64, moments: String): Array<Floa
 
 public func normEntropy(loc: Float64, scale: Float64): Float64 {
     let _ = loc
-    return log(scale * sqrt(2.0 * Float64.PI * Float64.E))
+    return log(scale * sqrt(2.0 * Float64.getPI() * Float64.getE()))
 }
 
 public func normFit(data: Array<Float64>): Array<Float64> {
-    let mean = (data |> fold(0.0) {p, q => p + q}) / Float64(data.size)
-    let stdNumerator = data |> fold(0.0) {p, q => p + pow(q - mean, 2.0)}
+    // let mean = (data |> fold(0.0) {p, q => p + q}) / Float64(data.size)
+    // let stdNumerator = data |> fold(0.0) {p, q => p + pow(q - mean, 2.0)}
+    let mean = (data.iterator().fold(0.0) {p, q => p + q}) / Float64(data.size)
+    let stdNumerator = data.iterator().fold(0.0) {p, q => p + pow(q - mean, 2.0)}
 
     return [mean, sqrt(stdNumerator / Float64(data.size))]
 }

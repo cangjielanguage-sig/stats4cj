@@ -3,7 +3,6 @@ package stats4cj
 import std.collection.*
 import std.convert.*
 import std.io.*
-import std.time.*
 
 public func loadRawData(raw: Any): Array<Float64> {
     return match (raw) {
@@ -57,7 +56,7 @@ public func loadRawData(raw: Any): Array<Float64> {
             let result = ArrayList<Float64>()
             let stringReader = StringReader(v)
             while (let Some(r) <- stringReader.readln()) {
-                result.appendAll(r.split(" ", removeEmpty: true) |> filterMap {p => Float64.tryParse(p)} |> collectArray
+                result.add(all: r.split(" ", removeEmpty: true) |> filterMap {p => Float64.tryParse(p)} |> collectArray
                 )
             }
             result.toArray()
@@ -73,27 +72,27 @@ private func loadAny(raw: Array<Any>): Array<Float64> {
     let result = ArrayList<Float64>()
     for (data in raw) {
         match (data) {
-            case v: IntNative => result.append(Float64(v))
-            case v: Int8 => result.append(Float64(v))
-            case v: Int16 => result.append(Float64(v))
-            case v: Int32 => result.append(Float64(v))
-            case v: Int64 => result.append(Float64(v))
-            case v: UIntNative => result.append(Float64(v))
-            case v: UInt8 => result.append(Float64(v))
-            case v: UInt16 => result.append(Float64(v))
-            case v: UInt32 => result.append(Float64(v))
-            case v: UInt64 => result.append(Float64(v))
-            case v: Bool => result.append(if (v) {
+            case v: IntNative => result.add(Float64(v))
+            case v: Int8 => result.add(Float64(v))
+            case v: Int16 => result.add(Float64(v))
+            case v: Int32 => result.add(Float64(v))
+            case v: Int64 => result.add(Float64(v))
+            case v: UIntNative => result.add(Float64(v))
+            case v: UInt8 => result.add(Float64(v))
+            case v: UInt16 => result.add(Float64(v))
+            case v: UInt32 => result.add(Float64(v))
+            case v: UInt64 => result.add(Float64(v))
+            case v: Bool => result.add(if (v) {
                 Float64(1.0)
             } else {
                 Float64(0.0)
             })
-            case v: Float64 => result.append(v)
-            case v: Duration => result.append(Float64((v.toSeconds())))
+            case v: Float64 => result.add(v)
+            case v: Duration => result.add(Float64((v.toSeconds())))
             case v: String =>
                 let parse = Float64.tryParse(v)
                 if (let Some(parseFloat) <- parse) {
-                    result.append(parseFloat)
+                    result.add(parseFloat)
                 }
 
             case _ => throw IllegalArgumentException("The data type is not supported")

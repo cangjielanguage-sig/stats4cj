@@ -17,7 +17,7 @@ func copyslice(input: Array<Float64>): Array<Float64> {
 
 func sortedCopy(input: Array<Float64>): Array<Float64> {
     let copy = copyslice(input)
-    stableSort(copy)
+    sort(copy, stable: true)
     return copy
 }
 

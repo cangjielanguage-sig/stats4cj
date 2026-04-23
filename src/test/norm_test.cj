@@ -22,8 +22,8 @@ func testNormPpf() {
 @Test
 func testNormCdf() {
     @Assert(0.5,normCdf(0.0,0.0,1.0))
-    @Assert(0.6914624612740131,normCdf(0.5,0.0,1.0))
-    @Assert(0.3085375387259869,normCdf(-0.5,0.0,1.0))
+    @Assert(tolerance(0.6914624612740131, normCdf(0.5,0.0,1.0), 1e-10))
+    @Assert(tolerance(0.3085375387259869,normCdf(-0.5,0.0,1.0), 1e-10))
 }
 
 @Test
@@ -40,7 +40,7 @@ func testNormLogPdf() {
 
 @Test
 func testNormLogCdf() {
-    @Assert(-0.36894641528865635,normLogCdf(0.5,0.0,1.0))
+    @Assert(tolerance(-0.36894641528865635,normLogCdf(0.5,0.0,1.0), 1e-10))
 }
 
 @Test

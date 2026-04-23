@@ -18,11 +18,11 @@ public func mode(input: Array<Float64>): Array<Float64> {
         if (c[i] == c[i - 1]) {
             cnt++
         } else if (cnt == maxCnt && maxCnt != 1) {
-            mode.append(c[i - 1])
+            mode.add(c[i - 1])
             cnt = 1
         } else if (cnt > maxCnt) {
             mode.clear()
-            mode.append(c[i - 1])
+            mode.add(c[i - 1])
             (maxCnt, cnt) = (cnt, 1)
         } else {
             cnt = 1
@@ -30,10 +30,10 @@ public func mode(input: Array<Float64>): Array<Float64> {
     }
 
     if (cnt == maxCnt) {
-        mode.append(c[l - 1])
+        mode.add(c[l - 1])
     } else if (cnt > maxCnt) {
         mode.clear()
-        mode.append(c[l - 1])
+        mode.add(c[l - 1])
         maxCnt = cnt
     }
 
